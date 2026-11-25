@@ -9,3 +9,5 @@ yarn.lock
 package-lock.json
 *.keystore
 pnpm-lock.yaml
+# WorkBuddy 会话日志不入库（.workbuddy/skills 随仓库共享）
+.workbuddy/memory/
