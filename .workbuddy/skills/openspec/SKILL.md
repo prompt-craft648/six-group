@@ -5,7 +5,7 @@ description: 本项目（yudao-mall-uniapp，shopro 芋道商城）的 OpenSpec 
 
 # OpenSpec 规范驱动开发（本项目）
 
-> 依据：Fission-AI/OpenSpec v1.10.0（本机已全局安装）+ 官方生成的 `.agents/skills/openspec-*` 六个工作流
+> 依据：Fission-AI/OpenSpec v1.10.0（本机已全局安装）；官方 `.agents/skills/openspec-*` 六个工作流全文已随清理移除，需要时可用 `openspec init --tools agents --language zh` 重新生成
 > 理念：**先约定，后编码（Agree before you build）** —— 需求落成可版本化、可审阅的 Markdown 工件，人和 AI 对齐后再动手。
 > 自动边界：**计划全自动 → 确认卡【停点①】→ 执行全自动 → 待验证【停点②】→ 归档由人工发起【停点③】**。三个停点之外不中途打断用户，除非需求实质歧义或执行遇阻。
 
@@ -16,7 +16,7 @@ description: 本项目（yudao-mall-uniapp，shopro 芋道商城）的 OpenSpec 
   - `openspec/specs/` —— 规范主库（真相源，描述系统**当前**行为，只在归档合并时改动）；
   - `openspec/changes/` —— 变更工作台（每次变更一个文件夹，含四个工件）；
   - `openspec/config.yaml` —— 已填好本项目技术栈 context 与工件 rules；
-  - `.agents/skills/openspec-*` —— 官方六个工作流的权威全文（本技能是其精炼路由版，细节冲突时以它们为准）。
+  - `.agents/skills/openspec-*` —— 官方六个工作流权威全文的安装位置；本仓库未纳入版本管理，如需可随时 `openspec init --tools agents --language zh` 重新生成。
 - 遥测提示属噪音；如需关闭：`openspec config set telemetry.enabled false`。
 
 ## 1. 意图路由（先判断用户要什么，再选动作）
@@ -294,7 +294,7 @@ validate 失败 = 流程未完成：按报错修根因，禁止 `--no-validate` 
 ## 7. 边界与协作
 
 - **自动边界总纲**：计划全自动 → 确认卡【停点①】→ 执行全自动 → 待验证【停点②】→ 归档人工发起【停点③】。任何"apply 完就自动归档"或"中途逐工件/逐任务征求确认"都是偏离本模型；要么是需求实质歧义（§3.1 步骤 1 问一次），要么是执行遇阻（§3.3 步骤 2 中断条件），二者之外不得中途停顿，但两个停点必须停、归档必须等人发起。
-- **与 git 技能衔接**：openspec/、.agents/ 的工件与代码同仓库走版本管理。归档完成（停点③）后，git 技能自动把工件+代码作为一次阶段性提交入库（如 `feat(goods): ...`）；停点①/②阶段产出的工件若需提前入库，按需单独 `chore` 提交。
-- **权威文本**：`.agents/skills/openspec-*/SKILL.md` 是官方原文（含 store 跨仓库、bulk 等边缘场景）；本技能与之冲突时以官方为准，并可跑 `openspec update` 刷新它们。
+- **与 git 技能衔接**：openspec/ 的工件与代码同仓库走版本管理。归档完成（停点③）后，git 技能自动把工件+代码作为一次阶段性提交入库（如 `feat(goods): ...`）；停点①/②阶段产出的工件若需提前入库，按需单独 `chore` 提交。
+- **权威文本**：官方原文在 `.agents/skills/openspec-*/SKILL.md`（含 store 跨仓库、bulk 等边缘场景），本仓库未纳入；如需安装可跑 `openspec init --tools agents --language zh`（或 `openspec update` 刷新）。本技能是精炼路由版，自成一体可用。
 - **渐进式严谨**：不是每个 diff 都要立变更——纯 typo、注释、依赖小升级可直接做并提交；但凡改变**系统对外行为**，一律走本技能主线。
 - **多工具复用**：`openspec init --tools <tools>` 可为 CodeBuddy/Trae/Cursor 等补装指令文件（`openspec init --help` 看全部可选项）；规范跟着仓库走，换工具不重来。
