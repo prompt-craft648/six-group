@@ -1,0 +1,50 @@
+schema: spec-driven
+
+context: |
+  Language: zh
+  All artifacts must be written in zh.
+  Keep OpenSpec structural headings (Requirement/Scenario/Purpose/ADDED/MODIFIED/REMOVED/RENAMED)
+  and RFC 2119 keywords (SHALL/MUST/SHOULD/MAY) in English.
+
+  项目：yudao-mall-uniapp（shopro 芋道商城）—— 基于 shopro 模板的 uni-app 多端 B2C 商城客户端，对接 yudao 商城后端。
+  技术栈：Vue 3 <script setup> + JavaScript（jsconfig）+ Pinia + luch-request + dayjs/lodash。
+  工程约束：
+  - HBuilderX 工程：无 npm dev 脚本，运行/发行通过 HBuilderX 菜单（运行到浏览器/微信开发者工具/手机）；
+    代码格式化用 npm run prettier（作用于 pages、sheep 两个目录）。
+  - 页面按业务放在根级 pages/ 目录（activity/goods/order/pay/public/user 等），
+    路由为手写的根级 pages.json（本项目允许且必须手写，无文件式路由插件）；
+    easycom 规则把 s-* 前缀组件自动映射到 sheep/components。
+  - 后端地址配置在根级 .env（SHOPRO_ 前缀：SHOPRO_BASE_URL / SHOPRO_DEV_BASE_URL / SHOPRO_TRIAL_BASE_URL），
+    由 vite.config.js 经 loadEnv 注入，运行时在 sheep/config/index.js 读取组装 baseUrl + apiPath（含多租户 tenantId）。
+  - 接口封装在 sheep/request，API 模块按域组织在 sheep/api（infra/member/pay/product/promotion/system/trade）；
+    全局状态用 sheep/store（Pinia：app/cart/modal/sys/user）。
+  - 目标平台为 H5 / 微信小程序 / App，平台差异代码必须用条件编译处理。
+  - 代码风格：Prettier；提交遵循 Conventional Commits（中文描述），由 .workbuddy/skills/git 技能自动执行。
+
+rules:
+  proposal:
+    - Why 部分控制在 3 句以内，说清解决什么问题、为什么现在做
+    - Impact 必须列出受影响的 pages/* 页面目录与 sheep/api 模块
+    - 明确标注 **BREAKING** 的破坏性变更
+  specs:
+    - 只描述用户可观察的系统行为，不写组件名、内部实现、目录结构等实现细节
+    - "Scenario 一律用 GIVEN/WHEN/THEN（按需加 AND）格式，标题必须是四个 # 的 #### Scenario: 名称"
+    - "MODIFIED 的 Requirement 必须携带完整内容（正文 + 全部场景），并附 (Previously: ...) 说明原行为"
+  design:
+    - 涉及 H5 / 微信小程序 / App 差异时必须写明条件编译方案
+    - 复用 sheep/components、sheep/ui、uni_modules 既有组件与 sheep/hooks 优先于新造
+    - 记录关键取舍与理由，供日后维护追溯
+  tasks:
+    - 按页面 / 接口 / 状态 / 校验分组，拆成可独立验证的小块
+    - 涉及页面的任务注明目标目录（如 pages/goods）
+    - 完成一条立即勾选 [x]，中断后从第一个未完成项继续
+
+operations:
+  apply:
+    guidance:
+      - 实现过程保持最小改动，只做 tasks.md 列出的事
+      - 发现设计问题先停下，回到工件修订（update），不要边猜边写
+  archive:
+    guidance:
+      - 归档前先跑 openspec validate，通过后再归档
+      - 归档后向用户简报：变更名、归档路径、主规范更新情况
