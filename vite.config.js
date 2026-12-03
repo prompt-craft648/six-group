@@ -12,6 +12,24 @@ export default (command, mode) => {
 	return {
 		envPrefix: "SHOPRO_",
 		plugins: [
+			{
+				name: 'uni-h5-history-fallback',
+				configureServer(server) {
+					server.middlewares.use((req, _res, next) => {
+						if (
+							req.method === 'GET' &&
+							req.url &&
+							req.url.startsWith('/pages/') &&
+							req.headers.accept &&
+							req.headers.accept.includes('text/html') &&
+							!/\.(vue|js|ts|css|scss|json|png|jpg|jpeg|gif|svg|ico)(\?|$)/.test(req.url)
+						) {
+							req.url = '/index.html';
+						}
+						next();
+					});
+				},
+			},
 			uni(),
 			// viteCompression({
 			// 	verbose: false
