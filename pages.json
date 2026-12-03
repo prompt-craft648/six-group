@@ -668,6 +668,36 @@
                   }
                 }
 			]
+		},
+		{
+			"root": "pages/wish",
+			"pages": [{
+					"path": "detail",
+					"style": {
+						"navigationBarTitleText": "拼单详情",
+						"enablePullDownRefresh": true
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "拼单详情",
+						"group": "心愿拼单"
+					}
+				},
+				{
+					"path": "members",
+					"style": {
+						"navigationBarTitleText": "参与成员",
+						"enablePullDownRefresh": true
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "参与成员",
+						"group": "心愿拼单"
+					}
+				}
+			]
 		}
 	],
 	"globalStyle": {
